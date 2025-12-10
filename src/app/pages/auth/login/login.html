@@ -1,0 +1,43 @@
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; border: 1px solid #ddd; border-radius: 8px;">
+  <h2>Iniciar sesión 🔐</h2>
+  
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px;">Email</label>
+      <input 
+        type="email" 
+        formControlName="email"
+        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"
+      />
+      <div 
+        *ngIf="form.get('email')?.invalid && form.get('email')?.touched"
+        style="color: red; font-size: 12px; margin-top: 5px;"
+      >
+        Email inválido
+      </div>
+    </div>
+
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; margin-bottom: 5px;">Contraseña</label>
+      <input 
+        type="password" 
+        formControlName="password"
+        style="width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px;"
+      />
+      <div 
+        *ngIf="form.get('password')?.invalid && form.get('password')?.touched"
+        style="color: red; font-size: 12px; margin-top: 5px;"
+      >
+        Requerida (mínimo 6 caracteres)
+      </div>
+    </div>
+
+    <button 
+      type="submit"
+      [disabled]="form.invalid"
+      style="width: 100%; padding: 10px; background: #1976d2; color: white; border: none; border-radius: 4px; cursor: pointer;"
+    >
+      Entrar
+    </button>
+  </form>
+</div>

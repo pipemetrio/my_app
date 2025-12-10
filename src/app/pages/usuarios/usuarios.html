@@ -1,0 +1,15 @@
+<div style="padding: 20px;">
+  <h2>Lista de Usuarios 👥</h2>
+  
+  <div *ngIf="users$ | async as users; else loading">
+    <div *ngFor="let user of users" style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 5px;">
+      <strong>{{ user.name }}</strong><br>
+      📧 {{ user.email }}<br>
+      🆔 ID: {{ user.id }}
+    </div>
+  </div>
+  
+  <ng-template #loading>
+    <p>⏳ Cargando usuarios...</p>
+  </ng-template>
+</div>
